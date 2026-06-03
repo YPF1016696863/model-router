@@ -1,0 +1,7 @@
+interface:
+  display_name: "Model Router / 模型路由"
+  short_description: "按任务风险、阶段和成本选择合适模型。"
+  default_prompt: "使用 $model-router 检查当前任务和可用模型，选择最合适的模型；如果宿主支持真实模型切换，请在安全检查点切换。"
+
+policy:
+  allow_implicit_invocation: true

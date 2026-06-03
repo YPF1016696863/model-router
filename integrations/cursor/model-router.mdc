@@ -1,0 +1,50 @@
+---
+description: Use when the user asks to choose, compare, route, or switch AI models; when model fit matters for a high-risk task; or when entering architecture, implementation, debugging, or review and model capability tradeoffs are central.
+alwaysApply: false
+---
+
+# Model Router for Cursor
+
+Use this rule as a Cursor Project Rule. Prefer `Agent Requested` or manual invocation. Do not make it always-on for every coding prompt.
+
+Default to Chinese output unless the user asks for English.
+
+## When to Apply
+
+Apply this rule when:
+
+- The user explicitly asks to choose, compare, route, or switch models.
+- A task is high risk: security, privacy, permissions, payments, production data, legal, financial, irreversible operations, or broad architectural decisions.
+- The conversation moves between major phases and model fit may change: architecture, implementation, debugging, review, or visual/frontend verification.
+- The request is about `/model`, model selector behavior, speed, cost, long context, coding strength, reasoning strength, or vision capability.
+
+Do not apply it just because the task involves ordinary coding.
+
+## Workflow
+
+1. Identify the task phase and risk level.
+2. Inspect exact available model names if Cursor exposes them through the model selector, CLI, or `/model`.
+3. If exact names are not visible, recommend a model class instead of inventing a model name.
+4. Prefer strongest reasoning models for architecture, planning, high-risk analysis, permissions, security, privacy, payments, legal, or financial judgment.
+5. Prefer coding-optimized models for multi-file implementation, debugging, tests, CI fixes, refactors, and repo navigation.
+6. Prefer fast or low-cost models only for low-risk summaries, formatting, and simple local edits.
+7. Treat `/model` as executed only if Cursor actually executes a slash command or shows UI confirmation. Text that merely says `/model` is not a switch.
+8. If model switching is user-only, tell the user the exact model or model class to choose and pause only when the current model is materially mismatched for the risk.
+
+## Output
+
+Keep routine routing to one or two sentences:
+
+```text
+模型路由：当前任务适合使用编程优化模型。若 Cursor 可用模型中有 Codex/code/coder 类模型，优先选择它；如果当前模型已足够且任务低风险，继续执行即可。切换状态：未看到可执行切换确认。
+```
+
+For high-risk or ambiguous tasks, include:
+
+- Selected exact model, if known
+- Recommended model class
+- Reason
+- Switch status
+- Next action
+
+Never claim a model was switched without a real Cursor command result, selector state, or user confirmation.

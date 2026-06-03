@@ -1,0 +1,21 @@
+{
+  "name": "model-router",
+  "version": "0.1.0",
+  "description": "Routes AI coding tasks to the best available model without claiming unsupported switches.",
+  "components": {
+    "skills": [
+      {
+        "name": "model-router",
+        "path": "skills/model-router"
+      }
+    ],
+    "rules": [
+      {
+        "name": "model-router",
+        "path": "rules/model-router.md",
+        "activation": "manual-or-model-decision"
+      }
+    ]
+  },
+  "notes": "Stage this manifest with a copied skills/model-router folder from skill/model-router and a rules/model-router.md copied from integrations/antigravity/rules/model-router.md."
+}
