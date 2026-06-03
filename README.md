@@ -21,6 +21,23 @@ AI 编程任务经常混合多种阶段：
 
 Model Router 的目标是在正确的时间使用正确的模型，减少模型能力不匹配导致的低质量规划、低效编码或过度消耗。
 
+## 最简单使用方法
+
+在 Codex、Antigravity、Cursor 等支持 agent 安装 GitHub 仓库的工具中，新建对话后直接输入：
+
+```text
+安装 https://github.com/YPF1016696863/model-router 并且告诉我使用方法
+```
+
+期望行为：
+
+- Codex：把 `skill/model-router` 安装为 `$model-router` skill。
+- Cursor：把 `integrations/cursor/model-router.mdc` 安装为 Project Rule。
+- Antigravity：优先把 `integrations/antigravity/rules/model-router.md` 安装为 Workspace Rule；如果支持插件，再按 plugin 模板安装。
+- 安装完成后，agent 应该告诉你如何调用、如何验证，以及它是否具备真实模型切换能力。
+
+如果当前工具不能直接从 GitHub 安装，请使用下面的手动或本地仓库安装方式。
+
 ## 它能做什么
 
 1. 分析当前用户请求属于什么任务阶段。
@@ -82,7 +99,13 @@ model-router/
 
 ## Codex 使用方式
 
-最简单方式：在 Codex 中打开本仓库，然后粘贴：
+最简单方式：在 Codex 新对话中粘贴：
+
+```text
+安装 https://github.com/YPF1016696863/model-router 并且告诉我使用方法
+```
+
+如果已经打开了本仓库，也可以使用本地安装提示：
 
 ```text
 请安装当前仓库的 Model Router skill：把 `skill/model-router` 复制到 Codex skills 目录 `model-router` 下；如果设置了 `CODEX_HOME`，目标是 `$CODEX_HOME/skills/model-router`，否则是 `~/.codex/skills/model-router`。复制后请运行可用的 skill 校验命令并报告安装路径和校验结果，不要修改 secrets，不要提交 git。
@@ -117,11 +140,27 @@ skill/model-router
 
 Cursor 推荐使用 Project Rule：
 
+最简单方式是在 Cursor Agent 中粘贴：
+
+```text
+安装 https://github.com/YPF1016696863/model-router 并且告诉我使用方法
+```
+
+如果已经打开了本仓库，也可以使用本地安装提示：
+
 ```text
 请安装当前仓库的 Model Router Cursor 规则：创建 `.cursor/rules` 目录，把 `integrations/cursor/model-router.mdc` 复制为 `.cursor/rules/model-router.mdc`，保持 `alwaysApply: false`，不要改业务代码、secrets 或 git 提交。完成后请报告安装路径，并说明它应作为 Agent Requested 或手动规则使用。
 ```
 
 Antigravity 推荐先使用 Workspace Rule：
+
+最简单方式是在 Antigravity Agent 中粘贴：
+
+```text
+安装 https://github.com/YPF1016696863/model-router 并且告诉我使用方法
+```
+
+如果已经打开了本仓库，也可以使用本地安装提示：
 
 ```text
 请安装当前仓库的 Model Router 到 Antigravity 工作区规则：创建 `.agents/rules` 目录，把 `integrations/antigravity/rules/model-router.md` 复制为 `.agents/rules/model-router.md`。如果当前 Antigravity 支持插件目录，也请说明如何把 `skill/model-router` 复制到插件的 `skills/model-router`，并把 `integrations/antigravity/plugin/plugin.json` 作为 manifest 使用。不要改业务代码、secrets 或 git 提交；完成后报告安装路径。
@@ -233,10 +272,10 @@ Use this skill to:
 
 ## Quick Start for Codex
 
-Copy the skill folder into your Codex skills directory:
+Paste this into a new Codex conversation:
 
 ```text
-skill/model-router
+Install https://github.com/YPF1016696863/model-router and tell me how to use it.
 ```
 
 Then invoke it:
@@ -247,7 +286,13 @@ Use $model-router to inspect the available models, choose the best one for this 
 
 ## Quick Start for Other Agents
 
-If your agent platform does not support Codex skills directly:
+Paste this into a new agent conversation:
+
+```text
+Install https://github.com/YPF1016696863/model-router and tell me how to use it.
+```
+
+If your agent platform cannot install from GitHub directly:
 
 1. Paste or attach `skill/model-router/SKILL.md`.
 2. Attach `skill/model-router/references/en/routing-guide.md`.

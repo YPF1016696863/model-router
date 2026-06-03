@@ -1,6 +1,21 @@
 # Cross-Tool Install Prompts
 
-These prompts let the current tool's agent install the local Model Router files directly when it has filesystem write access.
+Use the GitHub prompt first. It matches the "new conversation -> install this repo" flow in Codex, Antigravity, Cursor, and similar tools.
+
+## Simplest Prompt
+
+```text
+安装 https://github.com/YPF1016696863/model-router 并且告诉我使用方法
+```
+
+Expected behavior:
+
+- Codex installs `skill/model-router` as the `$model-router` skill.
+- Cursor installs `integrations/cursor/model-router.mdc` as a Project Rule.
+- Antigravity installs `integrations/antigravity/rules/model-router.md` as a Workspace Rule, or uses the plugin template when supported.
+- The agent reports how to call the installed workflow and whether real model switching is available.
+
+Use the local prompts below only when you already opened or cloned this repository in the target tool.
 
 ## Codex
 
